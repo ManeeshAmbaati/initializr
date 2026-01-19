@@ -1,0 +1,50 @@
+package {{packageName}}.dto;
+
+{{#imports}}
+import {{.}};
+{{/imports}}
+
+public class {{entityName}}Dto {
+
+	{{#fields}}
+	{{^primaryKey}}
+	{{#notNullable}}
+	@NotNull
+	{{#isString}}
+	@NotBlank
+	{{/isString}}
+	{{/notNullable}}
+	{{#hasSize}}
+	@Size(max = {{length}})
+	{{/hasSize}}
+	{{#validations}}
+	{{#isEmail}}
+	@Email
+	{{/isEmail}}
+	{{#isMin}}
+	@Min({{minValue}})
+	{{/isMin}}
+	{{#isMax}}
+	@Max({{maxValue}})
+	{{/isMax}}
+	{{#isPattern}}
+	@Pattern(regexp = "{{patternValue}}")
+	{{/isPattern}}
+	{{/validations}}
+	private {{javaType}} {{fieldName}};
+
+	{{/primaryKey}}
+	{{/fields}}
+	{{#fields}}
+	{{^primaryKey}}
+	public {{javaType}} get{{capitalizedFieldName}}() {
+		return this.{{fieldName}};
+	}
+
+	public void set{{capitalizedFieldName}}({{javaType}} {{fieldName}}) {
+		this.{{fieldName}} = {{fieldName}};
+	}
+
+	{{/primaryKey}}
+	{{/fields}}
+}

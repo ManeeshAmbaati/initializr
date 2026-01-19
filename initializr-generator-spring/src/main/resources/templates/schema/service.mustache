@@ -1,0 +1,18 @@
+package {{packageName}}.service;
+
+import {{packageName}}.dto.{{entityName}}Dto;
+import java.util.List;
+
+public interface {{entityName}}Service {
+
+	{{entityName}}Dto create({{entityName}}Dto dto);
+
+	{{entityName}}Dto update({{idType}} id, {{entityName}}Dto dto);
+
+	{{entityName}}Dto getById({{idType}} id);
+
+	List<{{entityName}}Dto> getAll();
+
+	void delete({{idType}} id);
+
+}

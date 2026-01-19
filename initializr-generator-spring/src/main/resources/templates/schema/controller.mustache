@@ -1,0 +1,44 @@
+package {{packageName}}.controller;
+
+import {{packageName}}.dto.{{entityName}}Dto;
+import {{packageName}}.service.{{entityName}}Service;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import javax.validation.Valid;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/{{entityPath}}")
+public class {{entityName}}Controller {
+
+	@Autowired
+	private {{entityName}}Service service;
+
+	@PostMapping
+	public ResponseEntity<{{entityName}}Dto> create(@Valid @RequestBody {{entityName}}Dto dto) {
+		return ResponseEntity.ok(service.create(dto));
+	}
+
+	@PutMapping("/{id}")
+	public ResponseEntity<{{entityName}}Dto> update(@PathVariable {{idType}} id, @Valid @RequestBody {{entityName}}Dto dto) {
+		return ResponseEntity.ok(service.update(id, dto));
+	}
+
+	@GetMapping("/{id}")
+	public ResponseEntity<{{entityName}}Dto> getById(@PathVariable {{idType}} id) {
+		return ResponseEntity.ok(service.getById(id));
+	}
+
+	@GetMapping
+	public ResponseEntity<List<{{entityName}}Dto>> getAll() {
+		return ResponseEntity.ok(service.getAll());
+	}
+
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> delete(@PathVariable {{idType}} id) {
+		service.delete(id);
+		return ResponseEntity.noContent().build();
+	}
+
+}

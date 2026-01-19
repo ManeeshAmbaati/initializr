@@ -1,0 +1,34 @@
+package {{packageName}}.entity;
+
+{{#imports}}
+import {{.}};
+{{/imports}}
+
+@Entity
+{{#tableName}}
+@Table(name = "{{tableName}}")
+{{/tableName}}
+public class {{entityName}} {
+
+	{{#fields}}
+	{{#primaryKey}}
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	{{/primaryKey}}
+	{{#hasColumnAnnotation}}
+	@Column({{#columnName}}name = "{{columnName}}"{{/columnName}}{{#notNullable}}{{#columnName}}, {{/columnName}}nullable = false{{/notNullable}}{{#unique}}{{#columnName}}, {{/columnName}}{{#notNullable}}, {{/notNullable}}unique = true{{/unique}}{{#length}}{{#columnName}}, {{/columnName}}{{#notNullable}}, {{/notNullable}}{{#unique}}, {{/unique}}length = {{length}}{{/length}})
+	{{/hasColumnAnnotation}}
+	private {{javaType}} {{fieldName}};
+
+	{{/fields}}
+	{{#fields}}
+	public {{javaType}} get{{capitalizedFieldName}}() {
+		return this.{{fieldName}};
+	}
+
+	public void set{{capitalizedFieldName}}({{javaType}} {{fieldName}}) {
+		this.{{fieldName}} = {{fieldName}};
+	}
+
+	{{/fields}}
+}
