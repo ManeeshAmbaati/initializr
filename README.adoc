@@ -12,6 +12,7 @@ implementations for several common concepts:
 * Build system abstraction with implementations for Apache Maven and Gradle.
 * `.gitignore` support.
 * Several hook-points for custom resources generations.
+* **NEW: Excel-to-Backend Service Generator** - Generate production-ready layered backend services (Entity, DTO, Repository, Service, Controller) from Excel schema files.
 
 The various options for the projects are expressed in a metadata model that allows you to
 configure the list of dependencies, supported JVM and platform versions, etc.
@@ -31,6 +32,21 @@ NOTE: While Spring Initializr is now available on Maven Central, it is still in 
 state and major refactoring are still possible. Check the
 https://github.com/spring-io/initializr/milestones[milestones page] for an overview of the
 changes.
+
+== Enterprise Backend Generation from Excel
+
+Spring Initializr now supports generating complete production-ready backend services from Excel schema files. This feature is designed for enterprises to rapidly create standardized layered applications.
+
+See link:EXCEL_SCHEMA_GUIDE.md[Excel Schema Guide] for detailed documentation and link:EXCEL_EXAMPLE.md[Excel Examples] for sample schema files.
+
+**Key Features:**
+
+* Generate Entity classes with JPA annotations
+* Generate DTOs with Bean Validation annotations
+* Generate Spring Data JPA Repositories
+* Generate Service interfaces and implementations
+* Generate REST Controllers with CRUD endpoints
+* Support for various data types and validations
 
 == Installation and Getting Started
 The reference documentation is available in {docs}/html/[HTML format].

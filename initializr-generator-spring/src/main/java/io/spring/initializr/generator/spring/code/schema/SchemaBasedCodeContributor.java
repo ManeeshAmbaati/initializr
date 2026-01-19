@@ -22,17 +22,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-import io.spring.initializr.generator.io.IndentingWriterFactory;
-import io.spring.initializr.generator.language.SourceCodeWriter;
-import io.spring.initializr.generator.language.java.JavaSourceCode;
+import io.spring.initializr.generator.io.template.MustacheTemplateRenderer;
 import io.spring.initializr.generator.project.ProjectDescription;
 import io.spring.initializr.generator.project.contributor.ProjectContributor;
-import io.spring.initializr.generator.spring.code.controller.ControllerGenerator;
-import io.spring.initializr.generator.spring.code.dto.DtoGenerator;
-import io.spring.initializr.generator.spring.code.entity.EntityGenerator;
-import io.spring.initializr.generator.spring.code.repository.RepositoryGenerator;
-import io.spring.initializr.generator.spring.code.service.ServiceGenerator;
-import io.spring.initializr.generator.spring.code.service.ServiceImplGenerator;
 
 /**
  * {@link ProjectContributor} that generates layered backend code from a schema file.
@@ -43,18 +35,14 @@ public class SchemaBasedCodeContributor implements ProjectContributor {
 
 	private final ProjectDescription projectDescription;
 
-	private final SourceCodeWriter<JavaSourceCode> sourceWriter;
-
-	private final IndentingWriterFactory indentingWriterFactory;
+	private final MustacheTemplateRenderer templateRenderer;
 
 	private final Path schemaFile;
 
 	public SchemaBasedCodeContributor(ProjectDescription projectDescription,
-			SourceCodeWriter<JavaSourceCode> sourceWriter, IndentingWriterFactory indentingWriterFactory,
-			Path schemaFile) {
+			MustacheTemplateRenderer templateRenderer, Path schemaFile) {
 		this.projectDescription = projectDescription;
-		this.sourceWriter = sourceWriter;
-		this.indentingWriterFactory = indentingWriterFactory;
+		this.templateRenderer = templateRenderer;
 		this.schemaFile = schemaFile;
 	}
 
@@ -66,43 +54,22 @@ public class SchemaBasedCodeContributor implements ProjectContributor {
 
 		String packageName = this.projectDescription.getPackageName();
 		SchemaParser parser = new SchemaParser();
+		TemplateBasedCodeGenerator generator = new TemplateBasedCodeGenerator(this.templateRenderer, packageName);
 
 		try (InputStream is = Files.newInputStream(this.schemaFile)) {
 			List<EntityDefinition> entities = parser.parseExcel(is);
 
+			Path sourceRoot = projectRoot.resolve("src/main/java");
+
 			for (EntityDefinition entity : entities) {
-				generateLayersForEntity(projectRoot, packageName, entity);
+				generator.generateEntity(entity, sourceRoot);
+				generator.generateDto(entity, sourceRoot);
+				generator.generateRepository(entity, sourceRoot);
+				generator.generateService(entity, sourceRoot);
+				generator.generateServiceImpl(entity, sourceRoot);
+				generator.generateController(entity, sourceRoot);
 			}
 		}
-	}
-
-	private void generateLayersForEntity(Path projectRoot, String packageName, EntityDefinition entity)
-			throws IOException {
-		Path sourceRoot = projectRoot.resolve("src/main/java");
-
-		EntityGenerator entityGenerator = new EntityGenerator(packageName);
-		JavaSourceCode entityCode = entityGenerator.generateEntity(entity);
-		this.sourceWriter.writeTo(sourceRoot, entityCode);
-
-		DtoGenerator dtoGenerator = new DtoGenerator(packageName);
-		JavaSourceCode dtoCode = dtoGenerator.generateDto(entity);
-		this.sourceWriter.writeTo(sourceRoot, dtoCode);
-
-		RepositoryGenerator repositoryGenerator = new RepositoryGenerator(packageName);
-		JavaSourceCode repositoryCode = repositoryGenerator.generateRepository(entity);
-		this.sourceWriter.writeTo(sourceRoot, repositoryCode);
-
-		ServiceGenerator serviceGenerator = new ServiceGenerator(packageName);
-		JavaSourceCode serviceCode = serviceGenerator.generateServiceInterface(entity);
-		this.sourceWriter.writeTo(sourceRoot, serviceCode);
-
-		ServiceImplGenerator serviceImplGenerator = new ServiceImplGenerator(packageName);
-		JavaSourceCode serviceImplCode = serviceImplGenerator.generateServiceImpl(entity);
-		this.sourceWriter.writeTo(sourceRoot, serviceImplCode);
-
-		ControllerGenerator controllerGenerator = new ControllerGenerator(packageName);
-		JavaSourceCode controllerCode = controllerGenerator.generateController(entity);
-		this.sourceWriter.writeTo(sourceRoot, controllerCode);
 	}
 
 }

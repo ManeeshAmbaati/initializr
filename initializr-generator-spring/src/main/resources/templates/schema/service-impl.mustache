@@ -1,0 +1,46 @@
+package {{packageName}}.service.impl;
+
+import {{packageName}}.dto.{{entityName}}Dto;
+import {{packageName}}.entity.{{entityName}};
+import {{packageName}}.repository.{{entityName}}Repository;
+import {{packageName}}.service.{{entityName}}Service;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+public class {{entityName}}ServiceImpl implements {{entityName}}Service {
+
+	@Autowired
+	private {{entityName}}Repository repository;
+
+	@Override
+	public {{entityName}}Dto create({{entityName}}Dto dto) {
+		// TODO: Implement entity-to-DTO mapping and business logic
+		return null;
+	}
+
+	@Override
+	public {{entityName}}Dto update({{idType}} id, {{entityName}}Dto dto) {
+		// TODO: Implement update logic with entity-to-DTO mapping
+		return null;
+	}
+
+	@Override
+	public {{entityName}}Dto getById({{idType}} id) {
+		// TODO: Implement retrieval and entity-to-DTO mapping
+		return null;
+	}
+
+	@Override
+	public List<{{entityName}}Dto> getAll() {
+		// TODO: Implement retrieval and entity-to-DTO mapping for all entities
+		return null;
+	}
+
+	@Override
+	public void delete({{idType}} id) {
+		// TODO: Implement delete logic
+	}
+
+}

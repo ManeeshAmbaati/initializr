@@ -19,9 +19,7 @@ package io.spring.initializr.generator.spring.code.schema;
 import java.nio.file.Path;
 
 import io.spring.initializr.generator.condition.ConditionalOnPlatformVersion;
-import io.spring.initializr.generator.io.IndentingWriterFactory;
-import io.spring.initializr.generator.language.SourceCodeWriter;
-import io.spring.initializr.generator.language.java.JavaSourceCode;
+import io.spring.initializr.generator.io.template.MustacheTemplateRenderer;
 import io.spring.initializr.generator.project.ProjectDescription;
 import io.spring.initializr.generator.project.ProjectGenerationConfiguration;
 
@@ -39,10 +37,9 @@ public class SchemaBasedCodeGenerationConfiguration {
 
 	@Bean
 	public SchemaBasedCodeContributor schemaBasedCodeContributor(ProjectDescription projectDescription,
-			SourceCodeWriter<JavaSourceCode> sourceWriter, IndentingWriterFactory indentingWriterFactory,
-			ObjectProvider<Path> schemaFileProvider) {
+			MustacheTemplateRenderer templateRenderer, ObjectProvider<Path> schemaFileProvider) {
 		Path schemaFile = schemaFileProvider.getIfAvailable();
-		return new SchemaBasedCodeContributor(projectDescription, sourceWriter, indentingWriterFactory, schemaFile);
+		return new SchemaBasedCodeContributor(projectDescription, templateRenderer, schemaFile);
 	}
 
 }
