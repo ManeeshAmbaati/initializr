@@ -21,6 +21,7 @@
 		<maven-resolver-provider.version>3.6.3</maven-resolver-provider.version>
 		<spring-boot.version>2.3.1.RELEASE</spring-boot.version>
 		<spring-cloud-contract.version>2.2.3.RELEASE</spring-cloud-contract.version>
+		<poi.version>5.2.3</poi.version>
 	</properties>
 	<scm>
 		<url>${git.url}</url>
@@ -84,6 +85,16 @@
 				<groupId>com.vaadin.external.google</groupId>
 				<artifactId>android-json</artifactId>
 				<version>0.0.20131108.vaadin1</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.poi</groupId>
+				<artifactId>poi-ooxml</artifactId>
+				<version>${poi.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.poi</groupId>
+				<artifactId>poi</artifactId>
+				<version>${poi.version}</version>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
